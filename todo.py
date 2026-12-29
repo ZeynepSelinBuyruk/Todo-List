@@ -1,4 +1,18 @@
-toDoList = []
+import json
+
+FILE_NAME = "tasks.json"
+
+def loadTasks(fileName):
+    try:
+        with open(fileName, encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
+def saveTasks(toDoList, fileName):
+    with open(fileName, "w", encoding="utf-8") as file:
+        json.dump(toDoList, file, ensure_ascii=False, indent=2)
+
 def addTask(toDoList):
     task = input("Enter a task: ").strip()
     if not task:
@@ -39,6 +53,7 @@ def removeTask(toDoList):
         print("Task removed from the list.")
 
 def main():
+    toDoList = loadTasks(FILE_NAME)
     while True:
         print("\nTo-Do List Menu:")
         print("1. Add Task")
@@ -61,6 +76,7 @@ def main():
             break
         else:
             print("Invalid choice. Please try again.")
+        saveTasks(toDoList, FILE_NAME)
 
 if __name__ == "__main__":
     main()

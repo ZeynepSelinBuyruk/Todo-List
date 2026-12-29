@@ -1,3 +1,5 @@
+import os
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -40,6 +42,14 @@ class ToDoTest(unittest.TestCase):
             with self.subTest(number):
                 run(todo.removeTask, self.tasks, number)
                 self.assertEqual(len(self.tasks), 2)
+
+    def test_save_and_load(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fileName = os.path.join(folder, "tasks.json")
+            self.assertEqual(todo.loadTasks(fileName), [])
+            run(todo.addTask, self.tasks, "Çay al")
+            todo.saveTasks(self.tasks, fileName)
+            self.assertEqual(todo.loadTasks(fileName), self.tasks)
 
 
 if __name__ == "__main__":
