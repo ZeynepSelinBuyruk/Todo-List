@@ -1,0 +1,46 @@
+import unittest
+from unittest.mock import patch
+
+import todo
+
+
+def run(function, toDoList, *answers):
+    """Runs a menu function with the given answers and returns what it printed."""
+    with patch("builtins.input", side_effect=answers), patch("builtins.print") as printed:
+        function(toDoList)
+    return [call.args[0] for call in printed.call_args_list]
+
+
+class ToDoTest(unittest.TestCase):
+    def setUp(self):
+        self.tasks = []
+        run(todo.addTask, self.tasks, "Buy milk")
+        run(todo.addTask, self.tasks, "Read a book")
+
+    def titles(self):
+        return [task["title"] for task in self.tasks]
+
+    def test_add(self):
+        self.assertEqual(self.titles(), ["Buy milk", "Read a book"])
+
+    def test_empty_task_is_not_added(self):
+        run(todo.addTask, self.tasks, "   ")
+        self.assertEqual(len(self.tasks), 2)
+
+    def test_complete(self):
+        run(todo.completeTask, self.tasks, "2")
+        self.assertEqual(run(todo.viewTasks, self.tasks)[1:], ["1. [ ] Buy milk", "2. [x] Read a book"])
+
+    def test_remove(self):
+        run(todo.removeTask, self.tasks, "1")
+        self.assertEqual(self.titles(), ["Read a book"])
+
+    def test_wrong_number_changes_nothing(self):
+        for number in ["0", "3", "-1", "abc", ""]:
+            with self.subTest(number):
+                run(todo.removeTask, self.tasks, number)
+                self.assertEqual(len(self.tasks), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
