@@ -1,2 +1,30 @@
 # Todo-List
- A basic console-based To-Do List application written in pure Python. It allows users to add, view, and remove tasks.
+
+A console to-do list written in pure Python.
+
+## Features
+
+- Add, edit, complete and remove tasks
+- High, normal or low priority: important tasks come first, finished ones last
+- Tasks are saved to `tasks.json`, so they are still there next time
+
+## How to Run
+
+You need Python 3. There is nothing to install.
+
+```bash
+python todo.py
+```
+
+```text
+To-Do List:
+1. [ ] Pay the bill (high)
+2. [ ] Buy milk (normal)
+3. [x] Read a book (normal)
+```
+
+## Tests
+
+```bash
+python -m unittest
+```
