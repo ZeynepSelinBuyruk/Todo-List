@@ -1,6 +1,7 @@
 import json
 
 FILE_NAME = "tasks.json"
+PRIORITIES = {"1": "high", "2": "normal", "3": "low"}
 
 def loadTasks(fileName):
     try:
@@ -13,12 +14,20 @@ def saveTasks(toDoList, fileName):
     with open(fileName, "w", encoding="utf-8") as file:
         json.dump(toDoList, file, ensure_ascii=False, indent=2)
 
+def sortTasks(toDoList):
+    # Unfinished tasks first, then by priority
+    order = list(PRIORITIES.values())
+    toDoList.sort(key=lambda task: (task["done"], order.index(task["priority"])))
+
 def addTask(toDoList):
     task = input("Enter a task: ").strip()
     if not task:
         print("A task cannot be empty.")
         return
-    toDoList.append({"title": task, "done": False})
+    choice = input("Priority (1: high, 2: normal, 3: low, Enter: normal): ").strip()
+    priority = PRIORITIES.get(choice, "normal")
+    toDoList.append({"title": task, "done": False, "priority": priority})
+    sortTasks(toDoList)
     print("Task added to the list.")
 
 def viewTasks(toDoList):
@@ -28,7 +37,7 @@ def viewTasks(toDoList):
     print("To-Do List:")
     for number, task in enumerate(toDoList, start=1):
         mark = "x" if task["done"] else " "
-        print(f"{number}. [{mark}] {task['title']}")
+        print(f"{number}. [{mark}] {task['title']} ({task['priority']})")
 
 def chooseTask(toDoList, message):
     viewTasks(toDoList)
@@ -44,6 +53,7 @@ def completeTask(toDoList):
     index = chooseTask(toDoList, "Number of the finished task: ")
     if index is not None:
         toDoList[index]["done"] = True
+        sortTasks(toDoList)
         print("Task marked as done.")
 
 def removeTask(toDoList):

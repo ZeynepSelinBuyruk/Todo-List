@@ -16,8 +16,8 @@ def run(function, toDoList, *answers):
 class ToDoTest(unittest.TestCase):
     def setUp(self):
         self.tasks = []
-        run(todo.addTask, self.tasks, "Buy milk")
-        run(todo.addTask, self.tasks, "Read a book")
+        run(todo.addTask, self.tasks, "Buy milk", "")
+        run(todo.addTask, self.tasks, "Read a book", "2")
 
     def titles(self):
         return [task["title"] for task in self.tasks]
@@ -31,7 +31,14 @@ class ToDoTest(unittest.TestCase):
 
     def test_complete(self):
         run(todo.completeTask, self.tasks, "2")
-        self.assertEqual(run(todo.viewTasks, self.tasks)[1:], ["1. [ ] Buy milk", "2. [x] Read a book"])
+        self.assertEqual(run(todo.viewTasks, self.tasks)[1:], ["1. [ ] Buy milk (normal)", "2. [x] Read a book (normal)"])
+
+    def test_important_tasks_come_first_and_finished_ones_last(self):
+        run(todo.addTask, self.tasks, "Rest", "3")
+        run(todo.addTask, self.tasks, "Pay the bill", "1")
+        self.assertEqual(self.titles(), ["Pay the bill", "Buy milk", "Read a book", "Rest"])
+        run(todo.completeTask, self.tasks, "1")
+        self.assertEqual(self.titles(), ["Buy milk", "Read a book", "Rest", "Pay the bill"])
 
     def test_remove(self):
         run(todo.removeTask, self.tasks, "1")
@@ -47,7 +54,7 @@ class ToDoTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             fileName = os.path.join(folder, "tasks.json")
             self.assertEqual(todo.loadTasks(fileName), [])
-            run(todo.addTask, self.tasks, "Çay al")
+            run(todo.addTask, self.tasks, "Çay al", "")
             todo.saveTasks(self.tasks, fileName)
             self.assertEqual(todo.loadTasks(fileName), self.tasks)
 
