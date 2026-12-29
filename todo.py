@@ -8,17 +8,28 @@ def addTask(toDoList):
     print("Task added to the list.")
 
 def viewTasks(toDoList):
+    if not toDoList:
+        print("The list is empty.")
+        return
     print("To-Do List:")
-    for i in toDoList:
-        print("- " + i)
+    for number, task in enumerate(toDoList, start=1):
+        print(f"{number}. {task}")
+
+def chooseTask(toDoList, message):
+    viewTasks(toDoList)
+    if not toDoList:
+        return None
+    number = input(message).strip()
+    if number.isdecimal() and 1 <= int(number) <= len(toDoList):
+        return int(number) - 1
+    print("There is no task with this number.")
+    return None
 
 def removeTask(toDoList):
-    task = input("Enter the task to remove: ")
-    if task in toDoList:
-        toDoList.remove(task)
+    index = chooseTask(toDoList, "Number of the task to remove: ")
+    if index is not None:
+        toDoList.pop(index)
         print("Task removed from the list.")
-    else:
-        print("Task not found in the list.")
 
 def main():
     while True:
