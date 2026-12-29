@@ -1,6 +1,9 @@
 toDoList = []
 def addTask(toDoList):
-    task = input("Enter a task: ")
+    task = input("Enter a task: ").strip()
+    if not task:
+        print("A task cannot be empty.")
+        return
     toDoList.append(task)
     print("Task added to the list.")
 
