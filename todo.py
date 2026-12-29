@@ -49,6 +49,16 @@ def chooseTask(toDoList, message):
     print("There is no task with this number.")
     return None
 
+def editTask(toDoList):
+    index = chooseTask(toDoList, "Number of the task to edit: ")
+    if index is not None:
+        title = input("New text: ").strip()
+        if not title:
+            print("A task cannot be empty.")
+            return
+        toDoList[index]["title"] = title
+        print("Task updated.")
+
 def completeTask(toDoList):
     index = chooseTask(toDoList, "Number of the finished task: ")
     if index is not None:
@@ -69,9 +79,10 @@ def main():
         print("1. Add Task")
         print("2. View Tasks")
         print("3. Complete Task")
-        print("4. Remove Task")
-        print("5. Exit")
-        choice = input("Choose an option (1-5): ")
+        print("4. Edit Task")
+        print("5. Remove Task")
+        print("6. Exit")
+        choice = input("Choose an option (1-6): ")
         
         if choice == '1':
             addTask(toDoList)
@@ -80,8 +91,10 @@ def main():
         elif choice == '3':
             completeTask(toDoList)
         elif choice == '4':
-            removeTask(toDoList)
+            editTask(toDoList)
         elif choice == '5':
+            removeTask(toDoList)
+        elif choice == '6':
             print("Exiting the program.")
             break
         else:

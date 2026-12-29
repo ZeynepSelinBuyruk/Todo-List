@@ -40,6 +40,11 @@ class ToDoTest(unittest.TestCase):
         run(todo.completeTask, self.tasks, "1")
         self.assertEqual(self.titles(), ["Buy milk", "Read a book", "Rest", "Pay the bill"])
 
+    def test_edit(self):
+        run(todo.editTask, self.tasks, "1", "Buy oat milk")
+        run(todo.editTask, self.tasks, "2", " ")
+        self.assertEqual(self.titles(), ["Buy oat milk", "Read a book"])
+
     def test_remove(self):
         run(todo.removeTask, self.tasks, "1")
         self.assertEqual(self.titles(), ["Read a book"])
