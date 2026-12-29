@@ -4,7 +4,7 @@ def addTask(toDoList):
     if not task:
         print("A task cannot be empty.")
         return
-    toDoList.append(task)
+    toDoList.append({"title": task, "done": False})
     print("Task added to the list.")
 
 def viewTasks(toDoList):
@@ -13,7 +13,8 @@ def viewTasks(toDoList):
         return
     print("To-Do List:")
     for number, task in enumerate(toDoList, start=1):
-        print(f"{number}. {task}")
+        mark = "x" if task["done"] else " "
+        print(f"{number}. [{mark}] {task['title']}")
 
 def chooseTask(toDoList, message):
     viewTasks(toDoList)
@@ -24,6 +25,12 @@ def chooseTask(toDoList, message):
         return int(number) - 1
     print("There is no task with this number.")
     return None
+
+def completeTask(toDoList):
+    index = chooseTask(toDoList, "Number of the finished task: ")
+    if index is not None:
+        toDoList[index]["done"] = True
+        print("Task marked as done.")
 
 def removeTask(toDoList):
     index = chooseTask(toDoList, "Number of the task to remove: ")
@@ -36,17 +43,20 @@ def main():
         print("\nTo-Do List Menu:")
         print("1. Add Task")
         print("2. View Tasks")
-        print("3. Remove Task")
-        print("4. Exit")
-        choice = input("Choose an option (1-4): ")
+        print("3. Complete Task")
+        print("4. Remove Task")
+        print("5. Exit")
+        choice = input("Choose an option (1-5): ")
         
         if choice == '1':
             addTask(toDoList)
         elif choice == '2':
             viewTasks(toDoList)
         elif choice == '3':
-            removeTask(toDoList)
+            completeTask(toDoList)
         elif choice == '4':
+            removeTask(toDoList)
+        elif choice == '5':
             print("Exiting the program.")
             break
         else:
