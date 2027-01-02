@@ -108,4 +108,7 @@ def main():
         saveTasks(toDoList, FILE_NAME)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):  # Ctrl+C or Ctrl+D
+        print("\nExiting the program.")
