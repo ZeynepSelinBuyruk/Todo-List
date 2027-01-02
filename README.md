@@ -30,3 +30,5 @@ To-Do List:
 ```bash
 python -m unittest
 ```
+
+They also run on GitHub after every push.
