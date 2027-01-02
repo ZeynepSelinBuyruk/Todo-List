@@ -98,6 +98,15 @@ def removeTask(toDoList):
         toDoList.pop(index)
         print("Task removed from the list.")
 
+def removeFinished(toDoList):
+    count = sum(task["done"] for task in toDoList)
+    if count == 0:
+        print("There are no finished tasks.")
+        return
+    if input(f"Remove {count} finished task(s)? (yes/no): ").strip().lower() == "yes":
+        toDoList[:] = [task for task in toDoList if not task["done"]]
+        print("Finished tasks removed.")
+
 def main():
     toDoList = loadTasks(FILE_NAME)
     while True:
@@ -107,9 +116,10 @@ def main():
         print("3. Mark Task as Done / Not Done")
         print("4. Edit Task")
         print("5. Remove Task")
-        print("6. Exit")
-        choice = input("Choose an option (1-6): ")
-        
+        print("6. Remove Finished Tasks")
+        print("7. Exit")
+        choice = input("Choose an option (1-7): ")
+
         if choice == '1':
             addTask(toDoList)
         elif choice == '2':
@@ -121,6 +131,8 @@ def main():
         elif choice == '5':
             removeTask(toDoList)
         elif choice == '6':
+            removeFinished(toDoList)
+        elif choice == '7':
             print("Exiting the program.")
             break
         else:

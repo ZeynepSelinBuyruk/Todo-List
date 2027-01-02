@@ -97,5 +97,14 @@ class ToDoTest(unittest.TestCase):
         self.assertEqual([task["title"] for task in old], ["New", "Old"])
 
 
+    def test_remove_finished(self):
+        self.assertEqual(run(todo.removeFinished, self.tasks), ["There are no finished tasks."])
+        run(todo.completeTask, self.tasks, "1")
+        run(todo.removeFinished, self.tasks, "no")
+        self.assertEqual(len(self.tasks), 2)
+        run(todo.removeFinished, self.tasks, "yes")
+        self.assertEqual(self.titles(), ["Read a book"])
+
+
 if __name__ == "__main__":
     unittest.main()
