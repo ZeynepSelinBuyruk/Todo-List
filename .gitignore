@@ -160,4 +160,4 @@ cython_debug/
 #.idea/
 
 # Saved tasks
-tasks.json
+tasks.json*

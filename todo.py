@@ -1,4 +1,5 @@
 import json
+import os
 
 FILE_NAME = "tasks.json"
 PRIORITIES = {"1": "high", "2": "normal", "3": "low"}
@@ -8,6 +9,11 @@ def loadTasks(fileName):
         with open(fileName, encoding="utf-8") as file:
             return json.load(file)
     except FileNotFoundError:
+        return []
+    except json.JSONDecodeError:
+        # Keep the damaged file, because the next save would overwrite it
+        os.replace(fileName, fileName + ".damaged")
+        print(f"The saved tasks could not be read. The file was kept as {fileName}.damaged.")
         return []
 
 def saveTasks(toDoList, fileName):

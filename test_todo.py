@@ -64,5 +64,14 @@ class ToDoTest(unittest.TestCase):
             self.assertEqual(todo.loadTasks(fileName), self.tasks)
 
 
+    def test_damaged_file_is_kept(self):
+        with tempfile.TemporaryDirectory() as folder, patch("builtins.print"):
+            fileName = os.path.join(folder, "tasks.json")
+            with open(fileName, "w", encoding="utf-8") as file:
+                file.write('[{"title": "Buy')
+            self.assertEqual(todo.loadTasks(fileName), [])
+            self.assertEqual(os.listdir(folder), ["tasks.json.damaged"])
+
+
 if __name__ == "__main__":
     unittest.main()
