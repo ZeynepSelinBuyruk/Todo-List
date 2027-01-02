@@ -73,5 +73,12 @@ class ToDoTest(unittest.TestCase):
             self.assertEqual(os.listdir(folder), ["tasks.json.damaged"])
 
 
+    def test_finished_task_can_be_reopened(self):
+        run(todo.completeTask, self.tasks, "1")
+        self.assertEqual(self.titles(), ["Read a book", "Buy milk"])
+        self.assertEqual(run(todo.completeTask, self.tasks, "2")[-1], "Task marked as not done.")
+        self.assertFalse(any(task["done"] for task in self.tasks))
+
+
 if __name__ == "__main__":
     unittest.main()

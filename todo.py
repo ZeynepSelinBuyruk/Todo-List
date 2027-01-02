@@ -66,11 +66,12 @@ def editTask(toDoList):
         print("Task updated.")
 
 def completeTask(toDoList):
-    index = chooseTask(toDoList, "Number of the finished task: ")
+    index = chooseTask(toDoList, "Number of the task to mark as done or not done: ")
     if index is not None:
-        toDoList[index]["done"] = True
+        task = toDoList[index]
+        task["done"] = not task["done"]
         sortTasks(toDoList)
-        print("Task marked as done.")
+        print("Task marked as done." if task["done"] else "Task marked as not done.")
 
 def removeTask(toDoList):
     index = chooseTask(toDoList, "Number of the task to remove: ")
@@ -84,7 +85,7 @@ def main():
         print("\nTo-Do List Menu:")
         print("1. Add Task")
         print("2. View Tasks")
-        print("3. Complete Task")
+        print("3. Mark Task as Done / Not Done")
         print("4. Edit Task")
         print("5. Remove Task")
         print("6. Exit")

@@ -4,7 +4,7 @@ A console to-do list written in pure Python.
 
 ## Features
 
-- Add, edit, complete and remove tasks
+- Add, edit, complete and remove tasks, and reopen a finished one
 - High, normal or low priority: important tasks come first, finished ones last
 - Tasks are saved to `tasks.json`, so they are still there next time
 
