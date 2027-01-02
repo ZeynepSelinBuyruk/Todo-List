@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import date
 
 FILE_NAME = "tasks.json"
 PRIORITIES = {"1": "high", "2": "normal", "3": "low"}
@@ -20,10 +21,20 @@ def saveTasks(toDoList, fileName):
     with open(fileName, "w", encoding="utf-8") as file:
         json.dump(toDoList, file, ensure_ascii=False, indent=2)
 
+def readDate(message):
+    while True:
+        text = input(message).strip()
+        if not text:
+            return None
+        try:
+            return date.fromisoformat(text).isoformat()
+        except ValueError:
+            print("Write the date like 2026-03-15.")
+
 def sortTasks(toDoList):
-    # Unfinished tasks first, then by priority
+    # Unfinished tasks first, then by priority, then the closest due date
     order = list(PRIORITIES.values())
-    toDoList.sort(key=lambda task: (task["done"], order.index(task["priority"])))
+    toDoList.sort(key=lambda task: (task["done"], order.index(task["priority"]), task.get("due") or "9999"))
 
 def addTask(toDoList):
     task = input("Enter a task: ").strip()
@@ -32,9 +43,17 @@ def addTask(toDoList):
         return
     choice = input("Priority (1: high, 2: normal, 3: low, Enter: normal): ").strip()
     priority = PRIORITIES.get(choice, "normal")
-    toDoList.append({"title": task, "done": False, "priority": priority})
+    due = readDate("Due date (YYYY-MM-DD, Enter: none): ")
+    toDoList.append({"title": task, "done": False, "priority": priority, "due": due})
     sortTasks(toDoList)
     print("Task added to the list.")
+
+def dueText(task):
+    due = task.get("due")  # tasks saved by older versions have no due date
+    if not due:
+        return ""
+    late = not task["done"] and due < date.today().isoformat()
+    return f" - due {due}" + (" LATE" if late else "")
 
 def viewTasks(toDoList):
     if not toDoList:
@@ -43,7 +62,7 @@ def viewTasks(toDoList):
     print("To-Do List:")
     for number, task in enumerate(toDoList, start=1):
         mark = "x" if task["done"] else " "
-        print(f"{number}. [{mark}] {task['title']} ({task['priority']})")
+        print(f"{number}. [{mark}] {task['title']} ({task['priority']}){dueText(task)}")
 
 def chooseTask(toDoList, message):
     viewTasks(toDoList)
